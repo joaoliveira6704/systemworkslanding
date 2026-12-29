@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voltaic de ponta a ponta · SystemWorks</title>
+<meta name="description" content="Case study do Voltaic, uma plataforma de gestão de carregamento de veículos elétricos: o problema, as decisões técnicas e o papel do João e do Miguel.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="../index.html"><span class="logo-mark" aria-hidden="true"><i></i><i></i></span>System<span>Works</span></a>
+    <nav><a class="hide-m" href="../index.html#projetos">Projetos</a><a href="index.html" aria-current="page">Artigos</a><a class="btn btn-primary" href="../index.html#contacto">Contacte-nos</a></nav>
+  </div>
+</header>
+
+<header class="article-head">
+  <div class="narrow">
+    <a class="back" href="index.html">← Todos os artigos</a><br>
+    <span class="eyebrow">Case study</span>
+    <h1>Voltaic de ponta a ponta: o problema, as decisões e o papel de cada um</h1>
+    <p class="dek">Abrimos um dos nossos projetos por completo, do mapa interativo à API, para que saiba exatamente com quem vai trabalhar.</p>
+    <div class="byline"><span class="avs"><span class="av">JO</span><span class="av">MN</span></span><span><b>João Oliveira e Miguel Neto</b> · 19 de janeiro de 2027 · 6 min de leitura</span></div>
+  </div>
+</header>
+
+<article class="narrow prose">
+  <figure>
+    <div class="frame"><img src="../img/voltaic-hero.jpg" alt="Página inicial da plataforma Voltaic, com um carro elétrico a carregar" width="1200" height="517"></div>
+    <figcaption>Página inicial do Voltaic. A plataforma está disponível em <a href="https://voltaic.diacidos.pt/" target="_blank" rel="noopener">voltaic.diacidos.pt</a>.</figcaption>
+  </figure>
+
+  <p>Dizemos que cada projeto nosso documenta quem fez o quê. Neste artigo mostramos o que isso significa na prática, com um projeto concreto: o <strong>Voltaic</strong>, que desenvolvemos entre março e junho de 2026.</p>
+
+  <h2>O problema</h2>
+  <p>Quem conduz um veículo elétrico precisa de saber onde carregar, que postos estão disponíveis e como acompanhar as suas sessões de carregamento. Do outro lado, as empresas que gerem postos e frotas precisam de controlar estações, equipas e pedidos de suporte.</p>
+  <p>O Voltaic reúne as duas perspetivas numa só plataforma: um <strong>mapa interativo de postos</strong> para os condutores e um <strong>painel de gestão</strong> para as empresas, com uma API REST a servir ambos.</p>
+
+  <h2>A arquitetura</h2>
+  <p>Organizámos o projeto num único repositório com três partes:</p>
+  <ul>
+    <li><strong>API</strong> em Express 5, a correr em Bun, com MongoDB como base de dados e Redis para cache;</li>
+    <li><strong>Frontend</strong> em Nuxt 4 e Vue 3, com Pinia para o estado da aplicação;</li>
+    <li><strong>Gerador de dados</strong> em Python, para preencher a base de dados com dados realistas durante o desenvolvimento e os testes.</li>
+  </ul>
+  <p>Tudo arranca com Docker Compose, o que permite a qualquer pessoa pôr a plataforma completa a funcionar com um único comando.</p>
+
+  <h2>Quatro decisões que tomámos</h2>
+  <h3>1. Mudar a biblioteca do mapa a meio do projeto</h3>
+  <p>O mapa é o centro da experiência do condutor. Começámos com uma solução mais simples e mudámos para o <strong>MapLibre</strong>, que nos permitiu controlar a rotação e a inclinação do mapa, agrupar postos próximos em clusters e manter o desempenho com muitos pontos no ecrã.</p>
+  <h3>2. Mostrar apenas o que interessa a cada utilizador</h3>
+  <p>Os condutores não veem postos inativos no mapa, e podem filtrar por proximidade usando a localização do dispositivo. Os administradores continuam a ver tudo, para poderem agir sobre os postos com problemas.</p>
+  <h3>3. Cache e proteção da API desde cedo</h3>
+  <p>Introduzimos cache com Redis nos recursos mais consultados, limites de pedidos por cliente e cabeçalhos de segurança. Validámos o comportamento da API com testes de carga em JMeter antes da entrega.</p>
+  <h3>4. Dados realistas, não dados de exemplo</h3>
+  <p>Um painel de gestão só se avalia bem com dados credíveis. Por isso, desenvolvemos um gerador que cria postos, utilizadores, sessões e pedidos de suporte coerentes entre si, e scripts para criar e repor cópias de segurança da base de dados.</p>
+
+  <h2>Quem fez o quê</h2>
+  <p>A divisão seguiu as nossas áreas, mas não de forma rígida: ambos trabalhámos na API e no frontend sempre que o projeto o exigiu.</p>
+  <div class="roles">
+    <div><h4><i>JO</i>João Oliveira</h4><ul><li>Estrutura da API e documentação Swagger</li><li>Cache com Redis, limites de pedidos e segurança</li><li>Rota de estatísticas e filtros de postos</li><li>Gerador de dados e testes de carga</li><li>Deploy, Docker e cópias de segurança</li></ul></div>
+    <div><h4><i>MN</i>Miguel Neto</h4><ul><li>Mapa interativo com MapLibre, clusters e GPS</li><li>Filtro de proximidade e postos favoritos</li><li>Painel das empresas e gestão de pessoal</li><li>Recuperação de palavra-passe por e-mail, do token à interface</li><li>Proteção de rotas e verificação de propriedade</li></ul></div>
+  </div>
+
+  <div class="callout"><b>Pode confirmar tudo isto.</b>O código está público no <a href="https://github.com/joaoliveira6704/voltaic-app" target="_blank" rel="noopener">GitHub</a>, e o histórico de commits mostra o trabalho de cada um.</div>
+
+  <h2>O que aprendemos</h2>
+  <p>Mudar de biblioteca a meio custou-nos tempo, mas ensinou-nos a validar as escolhas técnicas mais críticas logo no início. Hoje, antes de começar um projeto, testamos primeiro a parte da interface que mais pesa na experiência do utilizador.</p>
+  <p>Aprendemos também que a cache e a segurança custam muito menos quando entram cedo do que quando são acrescentadas no fim. É uma das razões por que tratamos o lançamento e a manutenção como parte do projeto, e não como um extra.</p>
+
+  <div class="share"><span>Partilhar:</span><a href="#" data-share="linkedin" target="_blank" rel="noopener">LinkedIn</a><a href="#" data-share="mail">E-mail</a><a href="#" data-share="copy">Copiar ligação</a></div>
+</article>
+
+<div class="narrow">
+  <div class="cta"><h3>Quer um produto desenvolvido com esta transparência?</h3><a class="btn btn-primary" href="../index.html#contacto">Apresentar o projeto →</a></div>
+  <div class="next">
+    <a href="opcao-no-meio.html"><small>← Anterior</small><b>Há uma opção no meio</b></a>
+    <a href="procuramos-cinco-pessoas.html"><small>Seguinte →</small><b>Procuramos cinco pessoas com uma ideia por lançar</b></a>
+  </div>
+</div>
+
+<footer><div class="wrap"><span>© 2027 SystemWorks · João Oliveira e Miguel Neto</span><span><a href="../index.html">Início</a> · <a href="index.html">Artigos</a></span></div></footer>
+<script src="blog.js"></script>
+</body>
+</html>
